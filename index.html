@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>are you a femboy rj? · runaway no button</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a1025 0%, #2d1b3a 50%, #1f142b 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      padding: 1.5rem;
+      color: #f0e6ff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* floating sparkles background */
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkles span {
+      position: absolute;
+      display: block;
+      font-size: 1.5rem;
+      opacity: 0.15;
+      animation: floatUp 18s infinite linear;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.2; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* main card */
+    .card {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      width: 100%;
+      background: rgba(25, 15, 35, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      padding: 3rem 2.5rem;
+      box-shadow:
+        0 30px 50px -15px #000000cc,
+        0 0 0 1px #d9b3ff30 inset,
+        0 0 60px #b18aff30;
+      border: 1px solid #e0c0ff30;
+      text-align: center;
+      transition: box-shadow 0.4s ease, transform 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow:
+        0 35px 60px -18px #000,
+        0 0 0 1px #e8ccff50 inset,
+        0 0 80px #c9a0ff60;
+    }
+
+    /* cute cat decoration */
+    .card::before {
+      content: "🐱";
+      position: absolute;
+      top: -1.2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.8rem;
+      filter: drop-shadow(0 0 12px #ffb6e6);
+      animation: bounce 3s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* question */
+    .question {
+      font-size: 2.8rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #ffd9f0, #e0b3ff, #c9a0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 30px #d9a0ff80;
+      margin-bottom: 2.8rem;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .question .highlight {
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffb3d9, #d4a0ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+      animation: pulseGlow 2.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { text-shadow: 0 0 15px #ffb3d980; }
+      100% { text-shadow: 0 0 35px #d4a0ff, 0 0 50px #b18aff; }
+    }
+
+    /* buttons container */
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      justify-content: center;
+      align-items: center;
+      margin-top: 0.5rem;
+      position: relative;
+      min-height: 5rem;
+    }
+
+    /* base button style */
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      border-radius: 3rem;
+      padding: 1.2rem 2.8rem;
+      font-size: 1.5rem;
+      transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* YES button */
+    .btn-yes {
+      background: linear-gradient(145deg, #7b4d9c, #5e3a7a);
+      color: #fff0ff;
+      box-shadow:
+        0 10px 20px -5px #00000080,
+        0 0 25px #c98aff,
+        0 0 0 1px #e2baff inset;
+      border: 1.5px solid #d9b3ff;
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(145deg, #9b6bc0, #7a4e9e);
+      box-shadow:
+        0 14px 25px -6px #000,
+        0 0 40px #d4a0ff,
+        0 0 0 1px #f0d9ff inset;
+      transform: scale(1.04);
+    }
+
+    .btn-yes:active {
+      transform: scale(0.96);
+    }
+
+    /* NO button — runs away when clicked */
+    .btn-no {
+      background: linear-gradient(145deg, #2a1f35, #1f1628);
+      color: #b9a3d9;
+      box-shadow:
+        0 8px 14px -4px #00000080,
+        0 0 0 1px #5a4a70 inset;
+      border: 1.5px solid #5a4a70;
+      position: relative;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 5;
+      /* Remove pointer-events: none so clicks register */
+    }
+
+    .btn-no:hover {
+      background: linear-gradient(145deg, #3d2e50, #2c2040);
+      border-color: #7a5fa0;
+    }
+
+    /* when the NO button is "running" / teleported */
+    .btn-no.runaway {
+      position: absolute;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* when the NO button disappears */
+    .btn-no.gone {
+      opacity: 0;
+      transform: scale(0) rotate(720deg);
+      pointer-events: none;
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* small hint below buttons */
+    .hint {
+      margin-top: 2.5rem;
+      font-size: 1rem;
+      color: #a78fc9;
+      font-style: italic;
+      letter-spacing: 0.8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .hint::before {
+      content: "✨";
+      font-size: 1.3rem;
+      margin-right: 0.2rem;
+    }
+
+    /* counter */
+    .counter {
+      margin-top: 1.8rem;
+      font-size: 1.2rem;
+      color: #d4b8ff;
+      letter-spacing: 1px;
+      font-weight: 300;
+      opacity: 0.9;
+      min-height: 2rem;
+    }
+
+    .counter span {
+      font-weight: 700;
+      color: #f0d9ff;
+      text-shadow: 0 0 12px #c98aff;
+      font-size: 1.5rem;
+      display: inline-block;
+      margin-left: 0.4rem;
+    }
+
+    /* ---- WHSHAHAHHAHA celebration ---- */
+    .celebration {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .celebration.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .celebration .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 5, 15, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .celebration .message-box {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      transform: scale(0.5);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .celebration.show .message-box {
+      transform: scale(1);
+    }
+
+    .celebration .whshaha {
+      font-size: 5rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #ff6b9d, #c98aff, #ff6b9d, #ffd700, #c98aff);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 40px #ff6b9d, 0 0 80px #c98aff;
+      animation: whshahaPulse 0.8s infinite alternate, gradientShift 2s infinite linear;
+      line-height: 1.1;
+      word-break: break-word;
+    }
+
+    @keyframes whshahaPulse {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08) rotate(2deg); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .celebration .sub-message {
+      font-size: 2rem;
+      color: #f0d9ff;
+      margin-top: 1.5rem;
+      letter-spacing: 3px;
+      text-shadow: 0 0 25px #c98aff;
+      animation: bounceSub 1.5s infinite ease-in-out;
+    }
+
+    @keyframes bounceSub {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .celebration .emoji-rain {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .celebration .emoji-rain span {
+      position: absolute;
+      font-size: 2rem;
+      animation: fallDown 3s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fallDown {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* close celebration button */
+    .celebration .close-btn {
+      position: relative;
+      z-index: 3;
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      font-size: 1.3rem;
+      font-family: inherit;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      border-radius: 3rem;
+      border: 2px solid #d9b3ff;
+      background: linear-gradient(145deg, #7b4d9c, #5e3a7a);
+      color: #fff0ff;
+      cursor: pointer;
+      box-shadow: 0 0 30px #c98aff;
+      transition: all 0.2s ease;
+      pointer-events: auto;
+    }
+
+    .celebration .close-btn:hover {
+      background: linear-gradient(145deg, #9b6bc0, #7a4e9e);
+      box-shadow: 0 0 50px #d4a0ff;
+      transform: scale(1.05);
+    }
+
+    /* responsive */
+    @media (max-width: 550px) {
+      .card { padding: 2rem 1.5rem; }
+      .question { font-size: 2rem; }
+      .btn { padding: 1rem 1.8rem; font-size: 1.2rem; }
+      .celebration .whshaha { font-size: 2.8rem; letter-spacing: 3px; }
+      .celebration .sub-message { font-size: 1.3rem; }
+    }
+
+    @media (max-width: 380px) {
+      .question { font-size: 1.6rem; }
+      .btn { padding: 0.9rem 1.4rem; font-size: 1rem; }
+      .celebration .whshaha { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating sparkles -->
+  <div class="sparkles" id="sparkles"></div>
+
+  <div class="card" id="card">
+    <div class="question">
+      Are you a <span class="highlight">femboy rj</span>?
+    </div>
+
+    <div class="buttons" id="buttonsContainer">
+      <button class="btn btn-yes" id="yesBtn">Yes 💖</button>
+      <button class="btn btn-no" id="noBtn">No</button>
+    </div>
+
+    <div class="counter" id="counter">
+      no attempts: <span id="clickCount">0</span>
+    </div>
+
+    <div class="hint" id="hint">
+      try clicking no… i dare you
+    </div>
+  </div>
+
+  <!-- WHSHAHAHHAHA celebration overlay -->
+  <div class="celebration" id="celebration">
+    <div class="overlay"></div>
+    <div class="message-box">
+      <div class="whshaha">WHSHAHAHHAHA</div>
+      <div class="sub-message">YOU ARE A FEMBOY RJ 💖</div>
+      <button class="close-btn" id="closeCelebration">aww, close 💕</button>
+    </div>
+    <div class="emoji-rain" id="emojiRain"></div>
+  </div>
+
+  <script>
+    (function() {
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const card = document.getElementById('card');
+      const clickCountSpan = document.getElementById('clickCount');
+      const hintEl = document.getElementById('hint');
+      const buttonsContainer = document.getElementById('buttonsContainer');
+      const celebration = document.getElementById('celebration');
+      const closeCelebration = document.getElementById('closeCelebration');
+      const emojiRain = document.getElementById('emojiRain');
+
+      let noClickCount = 0;
+      const MAX_NO_CLICKS = 5;
+      let noBtnGone = false;
+
+      // ---- NO BUTTON: runs away on click, disappears after 5 clicks ----
+      noBtn.addEventListener('click', function handleNo(e) {
+        if (noBtnGone) return;
+
+        noClickCount++;
+        clickCountSpan.textContent = noClickCount;
+
+        if (noClickCount >= MAX_NO_CLICKS) {
+          // Make the NO button disappear dramatically
+          noBtn.classList.add('gone');
+          noBtnGone = true;
+          hintEl.innerHTML = '✨ the no button has vanished… only yes remains ✨';
+          hintEl.style.color = '#f0c0ff';
+          hintEl.style.fontWeight = 'bold';
+          hintEl.style.textShadow = '0 0 18px #d9a0ff';
+          return;
+        }
+
+        // Run away: teleport to a random position within the card/buttons area
+        // We'll use absolute positioning relative to the buttons container.
+        const containerRect = buttonsContainer.getBoundingClientRect();
+        const btnRect = noBtn.getBoundingClientRect();
+
+        // Available space inside the container (with padding)
+        const maxX = containerRect.width - btnRect.width - 20;
+        const maxY = containerRect.height - btnRect.height - 20;
+
+        // Generate random position, but keep it somewhat near the original area
+        // to avoid it going completely off-screen or overlapping the yes button too much.
+        let randomX = Math.random() * Math.max(maxX, 50) + 10;
+        let randomY = Math.random() * Math.max(maxY, 20) + 10;
+
+        // Make sure it doesn't land exactly on top of the YES button (optional)
+        // Just a simple nudge if it's too close to the yes button's center
+        const yesRect = yesBtn.getBoundingClientRect();
+        const noCenterX = containerRect.left + randomX + btnRect.width / 2;
+        const noCenterY = containerRect.top + randomY + btnRect.height / 2;
+        const yesCenterX = yesRect.left + yesRect.width / 2;
+        const yesCenterY = yesRect.top + yesRect.height / 2;
+
+        // If too close to YES center, push it away
+        const dist = Math.hypot(noCenterX - yesCenterX, noCenterY - yesCenterY);
+        if (dist < 120) {
+          // Shift it in the opposite direction
+          const angle = Math.atan2(noCenterY - yesCenterY, noCenterX - yesCenterX);
+          randomX = Math.min(Math.max(randomX + Math.cos(angle) * 80, 5), maxX);
+          randomY = Math.min(Math.max(randomY + Math.sin(angle) * 80, 5), maxY);
+        }
+
+        // Apply absolute positioning with new coordinates
+        noBtn.classList.add('runaway');
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+        noBtn.style.position = 'absolute';
+
+        // Add a little shake animation
+        noBtn.style.transform = 'scale(1.1) rotate(5deg)';
+        setTimeout(() => {
+          noBtn.style.transform = 'scale(1) rotate(0deg)';
+        }, 150);
+
+        // Update hint text
+        if (noClickCount === 1) {
+          hintEl.innerHTML = 'hey! stop clicking no! 😤';
+        } else if (noClickCount === 2) {
+          hintEl.innerHTML = 'the no button is running away… 🏃‍♂️';
+        } else if (noClickCount === 3) {
+          hintEl.innerHTML = 'it\'s getting scared… 😰';
+        } else if (noClickCount === 4) {
+          hintEl.innerHTML = 'one more click and it\'s gone forever… 👀';
+        }
+      });
+
+      // ---- YES BUTTON: triggers the WHSHAHAHHAHA celebration ----
+      yesBtn.addEventListener('click', function handleYes() {
+        // Show the celebration overlay
+        celebration.classList.add('show');
+
+        // Generate emoji rain
+        emojiRain.innerHTML = '';
+        const emojis = ['💖', '✨', '🌸', '🎉', '💜', '🦋', '⭐', '🌟', '🎀', '💫', '😹', '🥳'];
+        for (let i = 0; i < 40; i++) {
+          const span = document.createElement('span');
+          span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          span.style.left = Math.random() * 100 + '%';
+          span.style.animationDelay = Math.random() * 2 + 's';
+          span.style.animationDuration = (2 + Math.random() * 3) + 's';
+          span.style.fontSize = (1.2 + Math.random() * 2.5) + 'rem';
+          emojiRain.appendChild(span);
+        }
+
+        // Also add a subtle shake to the card
+        card.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          card.style.transform = 'scale(1)';
+        }, 200);
+      });
+
+      // Close celebration
+      closeCelebration.addEventListener('click', function() {
+        celebration.classList.remove('show');
+        // Reset the no button state (optional: you can keep it gone)
+        // For replayability, let's reset:
+        resetGame();
+      });
+
+      // Close celebration when clicking outside the message box
+      celebration.addEventListener('click', function(e) {
+        if (e.target === celebration || e.target.classList.contains('overlay')) {
+          celebration.classList.remove('show');
+          resetGame();
+        }
+      });
+
+      // Reset function (so the user can play again)
+      function resetGame() {
+        // Reset NO button
+        noBtn.classList.remove('gone', 'runaway');
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.transform = '';
+        noBtnGone = false;
+        noClickCount = 0;
+        clickCountSpan.textContent = '0';
+
+        // Reset hint
+        hintEl.innerHTML = 'try clicking no… i dare you';
+        hintEl.style.color = '#a78fc9';
+        hintEl.style.fontWeight = 'normal';
+        hintEl.style.textShadow = 'none';
+
+        // Reset celebration emoji rain
+        emojiRain.innerHTML = '';
+      }
+
+      // Sparkles generator (decorative)
+      const sparklesContainer = document.getElementById('sparkles');
+      const sparkleChars = ['✨', '🌸', '💫', '⭐', '🌙', '💜', '🦋', '🌟', '🍥', '🎀'];
+      const sparkleCount = 25;
+
+      for (let i = 0; i < sparkleCount; i++) {
+        const span = document.createElement('span');
+        span.textContent = sparkleChars[Math.floor(Math.random() * sparkleChars.length)];
+        span.style.left = Math.random() * 100 + '%';
+        span.style.animationDelay = Math.random() * 18 + 's';
+        span.style.animationDuration = (12 + Math.random() * 14) + 's';
+        span.style.fontSize = (1 + Math.random() * 1.8) + 'rem';
+        span.style.opacity = 0.1 + Math.random() * 0.2;
+        sparklesContainer.appendChild(span);
+      }
+    })();
+  </script>
+</body>
+</html>
